@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Cadastro - Spotify</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            /* Reset e configurações básicas */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            
+            body {
+                background: linear-gradient(135deg, #1ed760 0%, #1db954 100%);
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+            
+            /* Container Principal */
+            .container {
+                background: #121212;
+                border-radius: 12px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+                padding: 40px;
+                width: 100%;
+                max-width: 450px;
+                color: white;
+            }
+            
+            /* Logo Spotify */
+            .logo {
+                text-align: center;
+                margin-bottom: 30px;
+                font-size: 32px;
+                font-weight: bold;
+                color: #1ed760;
+            }
+            
+            /* Progresso */
+            .progress {
+                text-align: center;
+                margin-bottom: 25px;
+                font-size: 14px;
+                color: #b3b3b3;
+            }
+            
+            /* Título */
+            h2 {
+                text-align: center;
+                color: white;
+                margin-bottom: 30px;
+                font-size: 28px;
+                font-weight: 700;
+            }
+            
+            /* Formulário */
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            label {
+                font-weight: 600;
+                color: #b3b3b3;
+                font-size: 14px;
+            }
+            
+            input[type="email"],
+            input[type="password"],
+            input[type="text"],
+            input[type="tel"],
+            input[type="date"],
+            select {
+                padding: 16px;
+                background: #121212;
+                border: 1px solid #535353;
+                border-radius: 6px;
+                font-size: 16px;
+                color: white;
+                transition: all 0.3s ease;
+            }
+            
+            input:focus,
+            select:focus {
+                outline: none;
+                border-color: #1ed760;
+                box-shadow: 0 0 0 2px rgba(30, 215, 96, 0.2);
+            }
+            
+            /* Botões */
+            .btn-primary {
+                background: #1ed760;
+                color: black;
+                padding: 16px;
+                border: none;
+                border-radius: 30px;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-top: 10px;
+            }
+            
+            .btn-primary:hover {
+                background: #1fdf64;
+                transform: scale(1.02);
+            }
+            
+            .btn-secondary {
+                background: transparent;
+                color: #b3b3b3;
+                padding: 16px;
+                border: none;
+                font-size: 16px;
+                cursor: pointer;
+                text-decoration: underline;
+            }
+            
+            /* Divisor */
+            .divider {
+                text-align: center;
+                margin: 20px 0;
+                color: #535353;
+                position: relative;
+            }
+            
+            .divider::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: #535353;
+                z-index: 1;
+            }
+            
+            .divider span {
+                background: #121212;
+                padding: 0 15px;
+                position: relative;
+                z-index: 2;
+            }
+            
+            /* Links */
+            .link {
+                color: #1ed760;
+                text-decoration: none;
+            }
+            
+            .link:hover {
+                text-decoration: underline;
+            }
+            
+            /* Checkbox */
+            .checkbox-group {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+            
+            .checkbox-group input[type="checkbox"] {
+                margin-top: 3px;
+            }
+            
+            .checkbox-group label {
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+            
+            /* Informações */
+            .info {
+                background: #282828;
+                padding: 15px;
+                border-radius: 6px;
+                margin: 15px 0;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            
+            /* Responsividade */
+            @media (max-width: 600px) {
+                .container {
+                    padding: 30px 20px;
+                    margin: 10px;
+                }
+                
+                body {
+                    padding: 10px;
+                    background: #121212;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="logo">Spotify</div>
+            <div class="progress">Etapa 1 de 3</div>
+            
+            <h2>Crie uma conta</h2>
+            
+            <form id="etapa1Form" method="post" action="perfil/etapa2.jsp">
+                <div class="form-group">
+                    <label for="email">Endereço de e-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+                    <div class="info">
+                        <strong>A senha deve ter pelo menos:</strong><br>
+                        • 1 letra<br>
+                        • 1 número ou caractere especial (exemplo: # ? ! &)<br>
+                        • 10 caracteres
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Avançar</button>
+            </form>
+            
+            
+        </div>
+        
+        <script>
+            // Validação da senha
+            document.getElementById('etapa1Form').addEventListener('submit', function(e) {
+                const senha = document.getElementById('senha').value;
+                const temLetra = /[a-zA-Z]/.test(senha);
+                const temNumeroOuEspecial = /[0-9#?!&$]/.test(senha);
+                const tem10Caracteres = senha.length >= 10;
+                
+                if (!temLetra || !temNumeroOuEspecial || !tem10Caracteres) {
+                    e.preventDefault();
+                    alert('A senha não atende aos requisitos mínimos de segurança.');
+                }
+            });
+        </script>
+    </body>
+</html>
